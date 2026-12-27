@@ -1,0 +1,528 @@
+/* ==========================================================================
+   1. PAGE THEME & CONTAINER
+   ========================================================================== */
+
+.milk-by-mom-page {
+    --mbm-blue: #79b2ff;
+    --mbm-line: #29374b;
+    --mbm-panel: #111a29;
+    background: radial-gradient(ellipse at 82% 5%, #142139 0, transparent 38%), #0b0d12;
+}
+
+.mbm-case {
+    padding: 0 0 24px;
+}
+
+.mbm-case figure {
+    min-width: 0;
+    margin: 0;
+}
+
+.mbm-case .note {
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.mbm-case .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--mbm-blue);
+}
+
+/* ==========================================================================
+   2. HERO SECTION
+   ========================================================================== */
+
+.mbm-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: 28px;
+    padding: 20px 0 28px;
+    border-bottom: 1px solid var(--mbm-line);
+    overflow: hidden;
+}
+
+.mbm-hero-copy {
+    position: relative;
+    z-index: 2;
+}
+
+.mbm-hero h1 {
+    font-size: clamp(40px, 5.2vw, 64px);
+    letter-spacing: -0.045em;
+    line-height: 1.02;
+    margin: 0 0 12px;
+    color: #f3f5fa;
+}
+
+.mbm-hero .section-intro {
+    margin: 0 0 22px;
+    max-width: 440px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #b7cae5;
+}
+
+.mbm-hero-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.mbm-hero-metric {
+    min-width: 145px;
+    padding: 14px 18px;
+    background: var(--mbm-panel);
+    border: 1px solid var(--mbm-line);
+    border-radius: 12px;
+}
+
+.mbm-hero-metric span {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #93a7c4;
+    margin-bottom: 4px;
+}
+
+.mbm-hero-metric strong {
+    display: block;
+    font-size: clamp(24px, 2.5vw, 32px);
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    color: #f3f5fa;
+    font-variant-numeric: tabular-nums;
+}
+
+.mbm-hero-media {
+    position: relative;
+    height: clamp(240px, 30vw, 320px);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.mbm-hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    display: block;
+}
+
+/* ==========================================================================
+   3. CASE STUDY SECTIONS
+   ========================================================================== */
+
+.mbm-section {
+    padding: 34px 0;
+    border-bottom: 1px solid var(--mbm-line);
+}
+
+.mbm-section:last-of-type {
+    border-bottom: 0;
+}
+
+.mbm-section h2 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: clamp(26px, 3vw, 34px);
+    letter-spacing: -0.035em;
+    margin: 0 0 8px;
+}
+
+.mbm-section h2::before {
+    content: "";
+    width: 29px;
+    height: 2px;
+    flex: 0 0 29px;
+    background: var(--mbm-blue);
+}
+
+.mbm-section .body-copy {
+    margin: 0 0 20px;
+    max-width: 780px;
+}
+
+/* ==========================================================================
+   4. CREATIVE WORK (STATIC & VIDEO ADS) & PROOF
+   ========================================================================== */
+
+.mbm-creatives {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.mbm-group {
+    min-width: 0;
+}
+
+.mbm-group + .mbm-group {
+    padding-left: 22px;
+    border-left: 1px solid var(--mbm-line);
+}
+
+.mbm-group h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 12px;
+    font-size: 16px;
+    letter-spacing: 0;
+}
+
+.mbm-group h3::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-radius: 50%;
+    background: var(--mbm-blue);
+}
+
+.mbm-static-grid,
+.mbm-video-grid,
+.mbm-proof-grid {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+}
+
+.mbm-static-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.mbm-video-grid,
+.mbm-proof-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Media Frames */
+.mbm-case .sample-link,
+.mbm-video {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border: 1px solid var(--mbm-line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #111a29;
+}
+
+.mbm-case .sample-link {
+    isolation: isolate;
+}
+
+.mbm-case .sample-link img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.mbm-case .sample-link .sample-mark {
+    z-index: 0;
+}
+
+.mbm-case .sample-link:hover {
+    outline: 2px solid var(--mbm-blue);
+    outline-offset: 3px;
+}
+
+.mbm-video {
+    object-fit: contain;
+    background: #070b12;
+}
+
+.mbm-case figcaption {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 9px;
+}
+
+.mbm-case figcaption a {
+    color: var(--mbm-blue);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.mbm-proof-grid .sample-link {
+    aspect-ratio: 2.65;
+    background: #101725;
+}
+
+/* ==========================================================================
+   5. MY CONTRIBUTION (4-COLUMN ROLE GRID)
+   ========================================================================== */
+
+.mbm-role {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.mbm-role > div {
+    padding: 4px 18px 4px 0;
+    border-right: 1px solid var(--mbm-line);
+}
+
+.mbm-role > div:last-child {
+    border: none;
+    padding-right: 0;
+}
+
+.mbm-role svg {
+    width: 30px;
+    height: 30px;
+    color: var(--mbm-blue);
+    margin-bottom: 8px;
+}
+
+.mbm-role strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 15px;
+}
+
+.mbm-role p {
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+/* ==========================================================================
+   6. CREATIVE BRIEFS CARDS & MODAL (ready when uncommented in HTML)
+   ========================================================================== */
+
+.mbm-briefs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.mbm-brief-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    padding: 24px 22px;
+    text-align: left;
+    background: var(--mbm-panel);
+    border: 1px solid var(--mbm-line);
+    border-radius: 12px;
+    color: #edf3fc;
+    font: inherit;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.mbm-brief-card:hover,
+.mbm-brief-card:focus-visible {
+    border-color: var(--mbm-blue);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.mbm-brief-card svg {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    color: var(--mbm-blue);
+}
+
+.mbm-brief-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.mbm-brief-info strong {
+    font-size: 16px;
+    color: #edf3fc;
+    line-height: 1.3;
+}
+
+.mbm-brief-cta {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--mbm-blue);
+}
+
+/* Brief Text Viewbox Modal */
+.brief-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(16px, 4vw, 40px);
+    background: rgba(7, 11, 18, 0.78);
+    backdrop-filter: blur(4px);
+}
+
+.brief-modal[hidden] {
+    display: none;
+}
+
+.brief-modal-dialog {
+    position: relative;
+    width: min(92vw, 900px);
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: clamp(28px, 4vw, 48px);
+    background: #ffffff;
+    color: #191a18;
+    border-radius: 16px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    line-height: 1.65;
+}
+
+.brief-modal-dialog h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    color: #111111;
+    margin: 0 48px 20px 0;
+    line-height: 1.2;
+}
+
+.brief-modal-dialog h3 {
+    font-size: 17px;
+    color: #111111;
+    margin: 22px 0 8px;
+}
+
+.brief-modal-dialog p {
+    font-size: 15px;
+    color: #2b2d2a;
+    margin: 0 0 12px;
+}
+
+.brief-modal-close {
+    position: sticky;
+    top: 0;
+    float: right;
+    width: 40px;
+    height: 40px;
+    margin: -12px -12px 0 12px;
+    border: 0;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #111111;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+}
+
+.brief-modal-close:hover,
+.brief-modal-close:focus-visible {
+    background: #eef0eb;
+    outline: none;
+}
+
+/* ==========================================================================
+   7. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* Tablet & smaller screens (<= 800px) */
+@media (max-width: 800px) {
+    .mbm-hero {
+        grid-template-columns: 1fr;
+        padding: 16px 0 24px;
+        gap: 20px;
+    }
+
+    .mbm-hero-media {
+        height: 220px;
+    }
+
+    .mbm-hero-metric {
+        flex: 1 1 130px;
+    }
+
+    .mbm-creatives {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .mbm-group + .mbm-group {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    /* Keep 2 videos side by side on mobile/tablet */
+    .mbm-video-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .mbm-video {
+        aspect-ratio: 9 / 16;
+    }
+
+    .mbm-proof-grid,
+    .mbm-briefs {
+        grid-template-columns: 1fr;
+    }
+
+    .mbm-role {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .mbm-role > div:nth-child(2n) {
+        border-right: none;
+        padding-right: 0;
+    }
+}
+
+/* Mobile (<= 480px) */
+@media (max-width: 480px) {
+    .milk-by-mom-page .case-wrap {
+        width: calc(100% - 32px);
+    }
+
+    .mbm-section {
+        padding: 26px 0;
+    }
+
+    .mbm-static-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .mbm-case figcaption {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .mbm-role {
+        grid-template-columns: 1fr;
+    }
+
+    .mbm-role > div {
+        border-right: 0;
+        border-bottom: 1px solid var(--mbm-line);
+        padding: 0 0 14px;
+    }
+
+    .mbm-role > div:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+}

@@ -1,40 +1,13 @@
-<header class="navbar">
-  <div class="logo">
-    <a href="/">Nibir</a>
-  </div>
-
-  <!-- Hamburger -->
-  <div class="menu-toggle" id="menu-toggle">
-    ☰
-  </div>
-
-  <nav id="nav-menu">
-    <a href="/">Home</a>
-    <a href="/content-writing/">Content Writing</a>
-    <a href="/copywriting/">Copywriting</a>
-    <a href="/social-media-strategy/">Social Media Strategy</a>
-    <a href="#contact" class="nav-contact">Contact</a>
-  </nav>
-
-  <div class="socials">
-
-    <!-- LinkedIn -->
-    <a href="https://www.linkedin.com/in/nibir-biswas/" target="_blank" aria-label="LinkedIn">
-      <i class="fab fa-linkedin"></i>
-    </a>
-
-    <!-- Email (copy) -->
-    <div class="social-item">
-      <a href="#" id="email-copy" aria-label="Copy Email">
-        <i class="far fa-envelope"></i>
-      </a>
-      <span class="copy-toast">Email copied!</span>
+<header class="site-header">
+    <div class="wrap nav">
+        <a class="logo" href="{{ '/' | relative_url }}">NIBIR BISWAS<span class="logo-dot">.</span></a>
+        <nav aria-label="Main navigation">
+            <a {% if page.nav=='work' %}aria-current="location" {% endif %}
+                href="{{ '/index.html#work' | relative_url }}">Work</a>
+            <a {% if page.nav=='services' %}aria-current="page" {% endif %}
+                href="{{ '/services.html' | relative_url }}">Services</a>
+            <a href="{{ '/index.html#about' | relative_url }}">About</a>
+            <a class="nav-contact" href="#contact">Contact <span aria-hidden="true"></span></a>
+        </nav>
     </div>
-
-    <!-- WhatsApp -->
-    <a href="https://wa.me/8801890820095" target="_blank" aria-label="WhatsApp">
-      <i class="fab fa-whatsapp"></i>
-    </a>
-
-  </div>
 </header>
