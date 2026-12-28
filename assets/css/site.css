@@ -183,16 +183,14 @@ p {
     color: var(--ink);
     background:
         linear-gradient(var(--bg), var(--bg)) padding-box,
-        conic-gradient(
-            from var(--contact-angle),
+        conic-gradient(from var(--contact-angle),
             #FFFFFF 0deg,
             #FFFFFF 265deg,
             #60A5FA 295deg,
             #3B82F6 320deg,
             #1D4ED8 335deg,
             #60A5FA 350deg,
-            #FFFFFF 360deg
-        ) border-box;
+            #FFFFFF 360deg) border-box;
     animation: contact-border-sweep 3s linear infinite;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -307,7 +305,7 @@ p {
     color: var(--accent);
 }
 
-.hero-copy > p:not(.eyebrow) {
+.hero-copy>p:not(.eyebrow) {
     font-size: 18px;
     line-height: 1.6;
     max-width: 570px;
@@ -446,6 +444,25 @@ p {
     transform: scale(2.2);
 }
 
+/* Keep desktop & tablet as the exact existing grid */
+.brand-track {
+    display: contents;
+}
+
+.brandnames .brand-dup {
+    display: none;
+}
+
+@keyframes logo-marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(calc(-50% - 14px));
+    }
+}
+
 /* ==========================================================================
    6. HOME PAGE: SECTIONS, PROJECTS, EXPERTISE & ABOUT
    ========================================================================== */
@@ -523,8 +540,10 @@ p {
 }
 
 .brand-image.kimbo img {
-    object-fit: contain;
-    padding: 18px;
+    object-fit: cover;
+    object-position: center 55%;
+    /* adjust % up or down if the bags get cropped */
+    padding: 0;
 }
 
 .brand-image.milk img {
@@ -553,7 +572,7 @@ p {
     color: var(--muted);
 }
 
-.project > p {
+.project>p {
     font-size: 16px;
     line-height: 1.55;
     max-width: 460px;
@@ -890,7 +909,7 @@ p {
     max-width: 900px;
 }
 
-.page-intro > p:not(.eyebrow) {
+.page-intro>p:not(.eyebrow) {
     max-width: 620px;
     font-size: 18px;
 }
@@ -938,8 +957,15 @@ p {
 }
 
 @keyframes service-highlight {
-    0%, 30% { opacity: 1; }
-    100% { opacity: 0; }
+
+    0%,
+    30% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
 }
 
 .card-head {
@@ -966,7 +992,7 @@ p {
     margin-bottom: 12px;
 }
 
-.service-card > p {
+.service-card>p {
     font-size: 16px;
     line-height: 1.55;
     min-height: 76px;
@@ -1261,7 +1287,7 @@ p {
         flex-wrap: wrap;
     }
 
-    .services-page .service-card > p {
+    .services-page .service-card>p {
         min-height: 0;
     }
 
@@ -1273,6 +1299,8 @@ p {
 
 /* Mobile (<= 560px) */
 @media (max-width: 560px) {
+
+
     .wrap {
         width: calc(100% - 32px);
     }
@@ -1334,18 +1362,79 @@ p {
         aspect-ratio: 4 / 4.6;
     }
 
-    .brandnames {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .brandline {
+        padding: 20px 0 24px;
         gap: 12px;
     }
 
+    .brandnames {
+        display: block;
+        width: 100%;
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(to right,
+                transparent,
+                #000 12%,
+                #000 88%,
+                transparent);
+        mask-image: linear-gradient(to right,
+                transparent,
+                #000 12%,
+                #000 88%,
+                transparent);
+    }
+
+    .brand-track {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        width: max-content;
+        animation: logo-marquee 18s linear infinite;
+    }
+
+    .brandnames .brand-dup {
+        display: flex;
+    }
+
     .brandnames .brand-logo {
-        padding: 15px 20px;
-        border-radius: 12px;
+        flex: 0 0 auto;
+        height: 46px;
+        padding: 0;
+        background: none;
+        border: none;
+        border-radius: 0;
+        overflow: visible;
+        /* prevents any logo from being clipped */
     }
 
     .brandnames .brand-logo img {
-        max-height: 40px;
+        max-height: 30px;
+        max-width: 105px;
+        width: auto;
+        scale: 1;
+        /* remove desktop 0.80 shrink */
+    }
+
+    /* Fix Xiaomi crop & size on mobile */
+    .brandnames .brand-logo img[alt="Xiaomi"] {
+        transform: scale(2.8);
+        max-height: 30px;
+        max-width: 110px;
+        margin-inline: 18px;
+        /* keeps it from crowding neighbors */
+    }
+
+    /* Keep Telenor balanced without clipping */
+    .brandnames .brand-logo img[alt="Telenor"] {
+        transform: scale(3.0);
+        max-height: 30px;
+        max-width: 105px;
+        margin-inline: 14px;
+    }
+
+    /* Make stacked Milk by Mom logo larger to match the others */
+    .brandnames .brand-logo img[alt="Milk by Mom"] {
+        max-height: 42px;
+        max-width: 115px;
     }
 
     .project-meta {
