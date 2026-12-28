@@ -1388,7 +1388,7 @@ p {
         align-items: center;
         gap: 28px;
         width: max-content;
-        animation: logo-marquee 18s linear infinite;
+        animation: logo-marquee 15s linear infinite;
     }
 
     .brandnames .brand-dup {
