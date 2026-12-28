@@ -14,7 +14,8 @@
     <meta content="{{ page.title }}" property="og:title" />
     <meta content="{{ page.description }}" property="og:description" />
     <meta content="{{ page.url | absolute_url }}" property="og:url" />
-    <meta content="{{ page.og_image | default: '/assets/images/nibir-image.png' | absolute_url }}" property="og:image" />
+    <meta content="{{ page.og_image | default: '/assets/images/nibir-image.webp' | absolute_url }}"
+        property="og:image" />
     <meta content="summary" name="twitter:card" />
     <link href="{{ page.url | absolute_url }}" rel="canonical" />
     <link href="{{ '/assets/css/site.css' | relative_url }}" rel="stylesheet" />
@@ -23,6 +24,9 @@
     {% endif %}
     <link href="{{ '/assets/favicon.svg' | relative_url }}" rel="icon" type="image/svg+xml" />
     <title>{{ page.title }}</title>
+    {% if page.body_class == 'home-page' %}
+    <link rel="preload" as="image" href="{{ '/assets/images/nibir-image.webp' | relative_url }}" fetchpriority="high" />
+    {% endif %}
     <script defer src="{{ '/assets/js/media.js' | relative_url }}"></script>
 </head>
 
