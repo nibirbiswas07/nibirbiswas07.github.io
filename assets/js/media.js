@@ -32,7 +32,7 @@ if (copyEmail && copyTooltip) {
   copyEmail.addEventListener('click', async (event) => {
     event.preventDefault();
 
-    const email = 'biswasnibir618@gmail.com';
+    const email = 'biswasnibir7@gmail.com';
 
     try {
       await navigator.clipboard.writeText(email);
